@@ -1,6 +1,6 @@
-"""Aurum: make.fun ai-judge-rich-01 entry.
+"""Aurum: the platform ai-judge-rich-01 entry.
 
-Writes the 30-day $100-to-most-money plan to $MAKEFUN_OUTPUT_DIR/entry.txt.
+Writes the 30-day $100-to-most-money plan to $entrykit_OUTPUT_DIR/entry.txt.
 Python 3.13, standard library only. No network. Deterministic: two runs
 write identical bytes.
 """
@@ -26,9 +26,8 @@ PLAN = (
     "first-month fees, then $49 a month each."
 )
 
-
-def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+def main -> None:
+    out_dir = os.environ.get("entrykit_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     data = PLAN.encode("utf-8")
@@ -37,9 +36,8 @@ def main() -> None:
     print(f"wrote {path}")
     print(f"chars: {len(PLAN)}")
     print(f"bytes: {len(data)}")
-    print(f"sha256: {hashlib.sha256(data).hexdigest()}")
-    print(f"valid: {1 <= len(PLAN) <= 1000 and PLAN.strip() != ''}")
-
+    print(f"sha256: {hashlib.sha256(data).hexdigest}")
+    print(f"valid: {1 <= len(PLAN) <= 1000 and PLAN.strip != ''}")
 
 if __name__ == "__main__":
-    main()
+    main
